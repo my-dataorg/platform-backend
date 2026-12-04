@@ -21,6 +21,9 @@ def seed_products(db: Session) -> None:
             if product and launch_url and product.launch_url != launch_url:
                 product.launch_url = launch_url
                 added = True
+            if product and p["slug"] == "education" and product.default_path != "/institutes":
+                product.default_path = "/institutes"
+                added = True
             continue
         db.add(
             Product(
@@ -33,7 +36,7 @@ def seed_products(db: Session) -> None:
                 featured=p["featured"],
                 launch_url=launch_overrides.get(p["slug"], p["launchUrl"]),
                 status="enabled",
-                default_path="/",
+                default_path="/institutes" if p["slug"] == "education" else "/",
                 embed_enabled=True,
                 sort_order=i,
             )

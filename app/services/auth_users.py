@@ -320,4 +320,8 @@ def user_brief_item(user: AuthUser) -> dict:
         **user_search_item(user),
         "dateOfBirth": user.date_of_birth,
         "gender": user.gender or "",
+        "contactNumber": user.contact_number or "",
+        "addressLine1": user.address_line1,
+        "city": user.city,
+        "state": user.state,
     }

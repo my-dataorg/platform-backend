@@ -138,6 +138,10 @@ class InternalUserBrief(BaseModel):
     lastName: str
     dateOfBirth: date
     gender: str = ""
+    contactNumber: str = ""
+    addressLine1: str | None = None
+    city: str | None = None
+    state: str | None = None
 
 
 class InternalUserBriefList(BaseModel):
